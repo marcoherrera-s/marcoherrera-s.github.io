@@ -1,58 +1,12 @@
 // =============================================================
-// Menu hamburguesa + carrusel tipo Instagram
+// Carrusel tipo Instagram
 // =============================================================
 
 document.addEventListener('DOMContentLoaded', () => {
-  initHamburgerMenu();
   initCarousels();
+  initIndice();
+  initScroll();
 });
-
-// -------------------------------------------------------------
-// Menú lateral
-// -------------------------------------------------------------
-function initHamburgerMenu() {
-  const hamburgerButton = document.getElementById('hamburger-button');
-  const menu = document.getElementById('menu');
-  if (!hamburgerButton || !menu) return;
-
-  // Crear el backdrop si no existe
-  let backdrop = document.getElementById('menu-backdrop');
-  if (!backdrop) {
-    backdrop = document.createElement('div');
-    backdrop.id = 'menu-backdrop';
-    document.body.appendChild(backdrop);
-  }
-
-  const openMenu = () => {
-    menu.classList.add('visible');
-    backdrop.classList.add('visible');
-    hamburgerButton.setAttribute('aria-expanded', 'true');
-    document.body.style.overflow = 'hidden';
-  };
-
-  const closeMenu = () => {
-    menu.classList.remove('visible');
-    backdrop.classList.remove('visible');
-    hamburgerButton.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
-  };
-
-  hamburgerButton.addEventListener('click', () => {
-    if (menu.classList.contains('visible')) closeMenu(); else openMenu();
-  });
-
-  backdrop.addEventListener('click', closeMenu);
-
-  menu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      if (menu.classList.contains('visible')) closeMenu();
-    });
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && menu.classList.contains('visible')) closeMenu();
-  });
-}
 
 // -------------------------------------------------------------
 // Carrusel con indicadores tipo Instagram
@@ -109,4 +63,82 @@ function initCarousels() {
 
     window.addEventListener('resize', updateActiveIndicator, { passive: true });
   });
+}
+
+// -------------------------------------------------------------
+// Tiempo de lectura e índice (solo en entradas largas)
+// -------------------------------------------------------------
+function initIndice() {
+  const content = document.querySelector('.franklin-content');
+  if (!content || document.body.classList.contains('index')) return;
+  const title = content.querySelector(':scope > h1');
+  if (!title) return;
+
+  const copy = content.cloneNode(true);
+  copy.querySelectorAll('pre, script, style, .katex, .katex-display').forEach(el => el.remove());
+  const words = copy.textContent.split(/\s+/).filter(Boolean).length;
+  if (words < 300) return;
+
+  const info = document.createElement('div');
+  info.className = 'lectura';
+  info.textContent = `~${Math.round(words / 50) * 50} palabras, unos ${Math.max(1, Math.round(words / 200))} min de lectura`;
+  title.after(info);
+
+  const headings = content.querySelectorAll(':scope > h2[id]');
+  if (headings.length < 3) return;
+
+  const nav = document.createElement('nav');
+  nav.className = 'indice';
+  nav.setAttribute('aria-label', 'Índice');
+  nav.innerHTML = '<div class="indice-titulo">índice</div>';
+  const list = document.createElement('ol');
+  headings.forEach(h => {
+    const link = document.createElement('a');
+    link.href = '#' + h.id;
+    link.innerHTML = (h.querySelector('a') || h).innerHTML;
+    const item = document.createElement('li');
+    item.appendChild(link);
+    list.appendChild(item);
+  });
+  nav.appendChild(list);
+  info.after(nav);
+}
+
+// -------------------------------------------------------------
+// Animaciones atadas al scroll: --p (aparición del separador)
+// -------------------------------------------------------------
+function initScroll() {
+  const items = document.querySelectorAll('.franklin-content hr');
+  if (!items.length) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = v => Math.min(1, Math.max(0, v));
+  let ticking = false;
+
+  const update = () => {
+    ticking = false;
+    const vh = window.innerHeight;
+    // Al final de la página ya no se puede bajar más: mostrar todo
+    const atEnd = window.scrollY + vh >= document.documentElement.scrollHeight - 2;
+    items.forEach(el => {
+      if (reduce.matches) {
+        el.style.removeProperty('--p');
+        return;
+      }
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--p', atEnd ? 1 : clamp((vh - r.top) / (vh * 0.35)).toFixed(3));
+    });
+  };
+
+  const request = () => {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+  };
+
+  window.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('resize', request, { passive: true });
+  window.addEventListener('load', request);
+  if (reduce.addEventListener) reduce.addEventListener('change', request);
+  update();
 }
