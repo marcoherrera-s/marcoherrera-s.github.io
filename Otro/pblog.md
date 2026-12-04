@@ -8,6 +8,8 @@ Hacer un blog puede parecer algo anticuado actualmente, pero creo sinceramente q
 
 Lo que no contemplé era la labor titánica, el arduo trabajo que implica editar un único video. Entonces, me bastó hacerlo una vez para darme cuenta de que no me sentía bien, no era lo que en verdad quería hacer. Al final de cuentas, sentía que me pasaba más tiempo haciendo el video tal cual que aprendiendo cosas divertidas, por lo que abandoné esa idea.  
 
+---
+
 Pero entonces descubrí una paquetería en Julia llamada **Franklin.jl**. En pocas palabras, esta te ayuda a crear tu propia página web estática hosteada por GitHub. Pensé en que sería mejor hacer lo mismo que quería hacer en video, pero en entradas de blog. Veía muchas más ventajas haciéndolo de esta forma, pues ahora podría ser más extenso y la información sería de más fácil acceso. Entonces, este blog comenzó.  
 
 Mentiría si dijera que la creación de este blog ha sido miel sobre hojuelas. Todo tiene su truquito, pero al menos esto se me hacía más interesante que estar renderizando por más de una hora una escena que duraba, a lo mucho, diez minutos, mientras mi computadora, igualando la temperatura del sol, gritaba piedad.  

@@ -10,8 +10,7 @@
    4. Typography
    5. Layout & Structure
    6. Components (links, figures, tables, code, etc.)
-   7. Specific sections (menu, toggle, social, franklin)
-   8. Animations
+   7. Specific sections (toggle, social, franklin)
    9. Newsletter
    10. Media queries
 ================================================================== */
@@ -49,52 +48,32 @@
 ================================================================== */
 
 :root {
-  /* Esquema nativo por defecto (lo sobreescribe .dark-theme) */
   color-scheme: light;
-  /* Fonts */
-  --base-font: et-book, Palatino, "Palatino Linotype", "Palatino LT STD", "Book Antiqua", Georgia, serif;
-  
-  /* Colors - BASE ELEGANTE */
-  --base-color: #101827;           /* Azul tinta profundo */
-  --background-color: #f5f3ef;     /* Marfil cálido suave */
-  --highlight-background: #e4ddd2; /* Beige elegante para resaltar bloques */
-  --border-color: #c0b59f;         /* Borde color lino / champagne suave */
-  
-  /* Colors - ACENTOS SOFISTICADOS */
-  --color-primary: #2f4f7f;        /* Azul pizarra sofisticado */
-  --color-secondary: #c08a3a;      /* Dorado ámbar moderado (no gritón) */
-  --color-tertiary: #5f7c85;       /* Verde-azul grisáceo */
-  --color-link: #1f4a72;           /* Azul profundo para links */
-  --color-selection: #f1ddba;      /* Champán suave al seleccionar */
-  
-  /* Text shadows - DETALLE DISCRETO */
-  --text-shadow-strong: 
-      0 0 10px rgba(47, 79, 127, 0.35),
-      0 0 26px rgba(192, 138, 58, 0.25);
+  --base-font: et-book, Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --mono-font: "JetBrains Mono", "IBM Plex Mono", "Source Code Pro", Consolas, "Liberation Mono", monospace;
 
-  --text-shadow-medium: 
-      0 1px 3px rgba(5, 10, 20, 0.55),
-      0 0 10px rgba(95, 124, 133, 0.25);
+  /* Papel y tinta */
+  --base-color: #161514;
+  --background-color: #fefdf7;
+  --highlight-background: #f4f2e9;
+  --border-color: #dedbcf;
 
-  /* Lectura con cuerpo */
-  --text-shadow-soft: 
-      0 1px 2px rgba(0, 0, 0, 0.18);
+  --color-primary: #161514;
+  --color-secondary: #8c2f4b;
+  --color-tertiary: #6d6a61;
+  --color-link: #161514;
+  --color-selection: #eee3c4;
 
-  --text-shadow-subtle: 
-      0 0 4px rgba(0, 0, 0, 0.08);
-  
-  /* Spacing */
-  --spacing-standard: 12px;
-  
-  /* Franklin variables */
   --small: 14px;
-  
-  /* Code block colors - "Terminal Clásico" */
-  --code-bg: #111827;              /* Azul carbón muy oscuro */
-  --code-text: #e5e7eb;            /* Gris claro legible */
-  --code-border: #374151;          /* Borde gris pizarra */
-  --block-background: #f0ece4;     /* Fondo de bloques marfil apagado */
-  --output-background: #fbfaf7;    /* Fondo casi blanco cálido */
+  --sidebar-width: 300px;
+  --column-width: 640px;
+
+  --code-bg: #f8f7f2;
+  --code-text: #24221f;
+  --code-border: #e4e1d6;
+  --code-inline: #8c2f4b;
+  --block-background: #f8f7f2;
+  --output-background: #fbfaf5;
 }
 
 
@@ -105,16 +84,12 @@
 html {
   font-size: 14px;
   /* El fondo temático va también en <html> para que el canvas del viewport
-     pinte con el color del tema desde el PRIMER frame (el script inline añade
-     .dark-theme antes del paint). Evita el flash blanco al abrir pestañas en dark. */
+     pinte con el color del tema desde el PRIMER frame. */
   background-color: var(--background-color);
 }
 
 body {
-  width: 90%;
-  max-width: 1500px;
-  margin-left: auto;
-  margin-right: auto;
+  margin: 0;
   font-family: var(--base-font);
   background-color: var(--background-color);
   color: var(--base-color);
@@ -124,50 +99,30 @@ body {
    4. TYPOGRAPHY
 ================================================================== */
 
-h1 {
-  font-weight: 600;
-  margin-top: 4.5rem;
-  margin-bottom: 2rem;
-  font-size: 3.5rem;
-  line-height: 1.1;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--color-primary);
-  text-shadow: var(--text-shadow-strong);
-}
-
-h2 {
+h1, h2, h3 {
   font-weight: 400;
-  margin-top: 2.8rem;
-  margin-bottom: 1.5rem;
-  font-size: 2.4rem;
-  line-height: 1.2;
-  letter-spacing: 0.03em;
-  color: var(--color-secondary);
-  text-shadow: var(--text-shadow-medium);
+  line-height: 1.15;
+  color: var(--base-color);
 }
 
-h3 {
-  font-weight: 500;
-  font-size: 1.8rem;
-  margin-top: 2.5rem;
-  margin-bottom: 1.5rem;
-  line-height: 1.2;
-  color: var(--color-primary);
-  text-shadow: var(--text-shadow-strong);
-}
+h1 { font-size: 3.4rem; margin: 0 0 2rem; }
+h2 { font-size: 2.3rem; font-style: italic; margin: 2.8rem 0 1.2rem; }
+h3 { font-size: 1.85rem; font-style: italic; margin: 2.2rem 0 1rem; }
+
+/* Más específicas que franklin.css */
+.franklin-content h1 { font-size: 3.4rem; margin: 0 0 2rem; }
+.franklin-content h2 { font-size: 2.3rem; margin: 2.8rem 0 1.2rem; border: 0; padding: 0; }
+.franklin-content h3 { font-size: 1.85rem; margin: 2.2rem 0 1rem; }
+
+.franklin-content :is(h1, h2, h3, h4, h5, h6) a { color: inherit; font-weight: inherit; }
 
 p {
   font-size: 1.5rem;
   line-height: 2.2rem;
-  margin-top: 1.5rem;
-  margin-bottom: 1.5rem;
-  padding-right: 0;
-  vertical-align: baseline;
+  margin: 1.5rem 0;
 }
 
-ol,
-ul {
+ol, ul {
   font-size: 1.5rem;
   line-height: 2.2rem;
 }
@@ -177,40 +132,53 @@ li:not(:first-child) {
 }
 
 hr {
-  display: block;
-  height: 2px;
-  width: 70%;
+  height: 1px;
+  width: 40%;
   border: 0;
-  background: linear-gradient(90deg, rgba(144, 190, 109, 0.2) 0%, rgba(81, 85, 78, 0.11) 50%, rgba(144, 190, 109, 0.2) 100%);
-  margin: 2em auto;
-  padding: 0;
+  background: var(--border-color);
+  margin: 2.5em auto;
 }
 
 /* ==================================================================
-   5. LAYOUT & STRUCTURE
+   5. LAYOUT: barra lateral + columna de lectura
 ================================================================== */
 
-section {
-  padding-top: var(--spacing-standard);
-  padding-bottom: var(--spacing-standard);
+#layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  column-gap: 60px;
+  padding: 110px 40px 0 50px;
 }
 
-section > p,
-section > footer,
-section > table {
-  width: 60%;
+#sidebar {
+  position: sticky;
+  top: 40px;
+  align-self: start;
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+  text-align: center;
 }
 
-section > ol,
-section > ul {
-  width: 55%;
-  padding-left: 5%;
+#sidebar .logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  border-radius: 8px;
 }
 
-.fullwidth {
-  max-width: 92%;
-  clear: both;
+#sidebar nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0;
 }
+
+#sidebar nav a { display: inline-block; padding: 0.4rem 0; }
+
+#main { min-width: 0; }
+
+.fullwidth { max-width: 92%; clear: both; }
 
 /* ==================================================================
    6. COMPONENTS
@@ -219,30 +187,17 @@ section > ul {
 /* --- Links --- */
 
 a {
-  font-weight: 600;
   color: var(--color-link);
   text-decoration: none;
-  transition: all 0.2s ease-in-out;
-  text-shadow: 0 0 1px rgba(207, 207, 207, 0.6);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
 }
 
-a:hover {
-  /* Add hover styles if needed */
-}
+a:hover { text-decoration: underline; }
 
 /* --- Selection --- */
 
-::selection {
-  background: var(--color-selection);
-  color: #fff;
-  text-shadow: var(--text-shadow-strong);
-}
-
-::-moz-selection {
-  background: var(--color-selection);
-  color: #fff;
-  text-shadow: var(--text-shadow-strong);
-}
+::selection { background: var(--color-selection); }
 
 /* --- Images --- */
 
@@ -277,8 +232,8 @@ figcaption {
   font-size: 1.2rem;
   line-height: 1.7;
   text-align: center;
-  color: var(--color-primary);
-  text-shadow: var(--text-shadow-soft);
+  color: var(--color-tertiary);
+  font-style: italic;
   width: 100%;
   padding: 0.5em 0;
 }
@@ -300,217 +255,72 @@ table.fullwidth {
   width: 100%;
 }
 
-div.table-wrapper {
-  overflow-x: auto;
-  font-family: "Trebuchet MS", "Gill Sans", "Gill Sans MT", sans-serif;
-  border-radius: 5px;
-  box-shadow: 0 4px 8px rgba(144, 190, 109, 0.4);
-  margin-bottom: 2em;
-}
+div.table-wrapper { overflow-x: auto; margin-bottom: 2em; }
 
-th,
-td {
+th, td {
   border: 1px solid var(--border-color);
   padding: 0.5em;
   text-align: left;
-  color: var(--color-secondary);
-  background-color: var(--background-color);
 }
 
-th {
-  background-color: var(--background-color);
-  color: var(--color-primary);
-  text-shadow: var(--text-shadow-strong);
-  font-weight: 600;
-}
+th { font-weight: bold; }
 
-tr:hover {
-  background-color: var(--highlight-background);
-}
+tr:hover { background-color: var(--highlight-background); }
 
 /* --- Code --- */
 
-/* Inline code */
 code {
-  font-family: "Courier New", monospace;
+  font-family: var(--mono-font);
   font-size: 0.9em;
   line-height: 1.5;
-  border-radius: 4px;
-  padding: 0.15em 0.4em;
+  color: var(--code-inline);
+  background: var(--code-bg);
   border: 1px solid var(--code-border);
-  font-weight: 500;
+  border-radius: 3px;
+  padding: 0.1em 0.3em;
 }
 
-h1 > code,
-h2 > code,
-h3 > code {
-  font-size: 0.85em;
-  padding: 0.2em 0.45em;
-}
-
-/* Code blocks - Let Highlight.js handle syntax highlighting styles */
-/* Only add minimal layout/spacing adjustments */
 pre {
-  margin-top: 1.5em;
-  margin-bottom: 1.5em;
+  margin: 1.8em 0;
   overflow-x: auto;
 }
 
-/* Ensure code inside pre doesn't get inline code styles */
-pre code {
-  background-color: transparent;
-  border: none;
-  padding: 0;
-  font-size: inherit;
-  color: inherit;
-  font-weight: inherit;
+pre code, pre code.hljs, .franklin-content pre code {
+  display: block;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--code-text);
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-left: 3px solid var(--border-color);
+  border-radius: 3px;
+  padding: 1.2em 1.4em;
 }
 
 /* ==================================================================
    7. SPECIFIC SECTIONS
 ================================================================== */
 
-/* --- Menu (Hamburger + Navigation) --- */
-
-#layout {
-  /* Adjust padding if fixed button interferes */
-}
-
-/* Hamburger Button - Minimal */
-#hamburger-button {
-  position: fixed;
-  top: 18px;
-  left: 14px;
-  z-index: 1002;
-  background: transparent;
-  border: none;
-  color: var(--color-tertiary);
-  width: 32px;
-  height: 32px;
-  border-radius: 0;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  transition: color 0.2s;
-}
-
-#hamburger-button:hover {
-  background-color: transparent;
-  color: var(--base-color);
-  transform: none;
-  box-shadow: none;
-}
-
-#hamburger-button:active {
-  transform: none;
-}
-
-/* Menu Backdrop Overlay */
-#menu-backdrop {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: rgba(0, 0, 0, 0.2);
-  backdrop-filter: none;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.2s ease, visibility 0.2s ease;
-  z-index: 999;
-}
-
-#menu-backdrop.visible {
-  opacity: 1;
-  visibility: visible;
-}
-
-/* Sidebar Menu */
-#menu {
-  position: fixed;
-  top: 70px;
-  left: 20px;
-  height: auto;
-  max-height: calc(100vh - 140px);
-  width: 260px;
-  background: var(--background-color);
-  padding: 24px 0;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-  transform: translateX(-100%);
-  transition: transform 0.25s ease;
-  z-index: 1000;
-  overflow-y: auto;
-  border-radius: 16px;
-  border: 1px solid var(--border-color);
-}
-
-#menu.visible {
-  transform: translateX(0);
-}
-
-#menu::-webkit-scrollbar { display: none; }
-
-#menu ul {
-  list-style: none;
-  padding: 0 20px;
-  margin: 0;
-}
-
-#menu ul li {
-  margin-bottom: 0;
-}
-
-#menu ul li a {
-  display: block;
-  padding: 10px 0;
-  text-decoration: none;
-  color: var(--base-color);
-  font-size: 1.4rem;
-  font-weight: normal;
-  font-style: italic;
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.2s, color 0.2s;
-  position: static;
-  overflow: visible;
-}
-
-#menu ul li a::before { display: none; }
-
-#menu ul li a:hover {
-  background: none;
-  padding-left: 0;
-  color: var(--color-primary);
-  border-bottom-color: var(--border-color);
-}
-
-#menu ul li a:active { transform: none; }
-
-/* --- Toggle Switch --- */
+/* --- Botón de tema (redondo, sol/luna) --- */
 
 .toggle-switch {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  width: 55px;
-  height: 28px;
+  position: fixed;
+  top: 22px;
+  right: 22px;
+  width: 38px;
+  height: 38px;
   z-index: 1000;
-  --light: #e1e8d5;
-  --dark: var(--border-color);
-  --accent: var(--color-primary);
-  --accent-hover: var(--color-secondary);
 }
 
 .switch-label {
-  position: absolute;
+  display: block;
   width: 100%;
   height: 100%;
-  background-color: var(--dark);
-  border-radius: 15px;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  background: var(--background-color);
   cursor: pointer;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
-  transition: background-color 0.3s ease, box-shadow 0.2s ease;
 }
 
 .checkbox {
@@ -518,162 +328,68 @@ pre code {
   opacity: 0;
   width: 100%;
   height: 100%;
+  margin: 0;
   cursor: pointer;
 }
 
 .slider {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   height: 100%;
-  border-radius: 15px;
-  background-color: var(--dark);
-  transition: background-color 0.3s ease;
-}
-
-.checkbox:checked ~ .slider {
-  background-color: var(--light);
-  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.4);
-}
-
-.slider::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 5px;
-  transform: translateY(-50%);
-  width: 22px;
-  height: 22px;
   border-radius: 50%;
-  background-color: var(--accent);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-  transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.2s ease;
+  color: var(--color-tertiary);
+  font-size: 18px;
 }
 
-.checkbox:checked ~ .slider::before {
-  transform: translate(25px, -50%);
-  background-color: var(--dark);
-}
-
-.switch-label:hover .slider::before {
-  background-color: var(--accent-hover);
-}
+.slider::before { content: "\263E\FE0E"; }
+.checkbox:checked ~ .slider::before { content: "\2600\FE0E"; }
+.checkbox:focus-visible ~ .slider { outline: 2px solid var(--base-color); }
 
 /* --- Social Media Links --- */
 
 #social-media {
   display: flex;
-  align-items: center;
   justify-content: center;
-  gap: 35px;
+  gap: 30px;
 }
 
-.social-link {
-  font-size: 1.2em;
-  color: var(--color-primary);
-  text-decoration: none;
-  text-shadow: 0 0 3px rgba(144, 190, 109, 0.5);
-  transition: color 0.3s ease, text-shadow 0.3s ease;
-}
-
-.social-link:hover {
-  color: var(--color-secondary);
-  text-shadow: 0 0 5px rgba(162, 209, 73, 0.7);
-}
+.social-link { color: var(--base-color); }
+.social-link:hover { color: var(--color-secondary); }
 
 /* --- Franklin Overrides (Consolidated) --- */
 
 .franklin-content {
+  width: auto;
+  max-width: var(--column-width);
+  margin: 0;
+  padding: 0;
   font-size: 1.4rem;
-  padding-left: 10%;
-  padding-right: 5%;
 }
 
-.franklin-content code {
-  font-size: var(--small);
-}
+.franklin-content code { font-size: 0.85em; }
 
-.franklin-content li p {
-  margin: 10px 0;
-}
+.franklin-content li p { margin: 10px 0; }
+
+/* Que una ecuación no se encime con la letra capital */
+.franklin-content .katex-display { clear: left; }
 
 .franklin-content a {
-  color: var(--color-primary);
-  text-decoration: none;
-}
-
-.franklin-content a:hover {
+  color: var(--color-link);
   text-decoration: underline;
+  text-decoration-color: var(--color-tertiary);
 }
 
-/* --- Typewriter Effect --- */
+.franklin-content a:hover { text-decoration-color: currentColor; }
 
-.typewriter-text span {
-  color: var(--color-primary);
-  text-shadow: 0 0 3px rgba(144, 190, 109, 0.9), 0 0 8px rgba(144, 190, 109, 0.7), 0 0 12px rgba(144, 190, 109, 0.5);
-  animation: flicker 2s infinite, glitch 0.8s infinite alternate-reverse;
-}
+.franklin-content :is(h1, h2, h3, h4, h5, h6) a,
+.franklin-content .libro-card a,
+.franklin-content a:has(img) { text-decoration: none; }
 
-.cursor {
-  color: var(--color-primary);
-  text-shadow: 0 0 3px rgba(144, 190, 109, 0.9), 0 0 8px rgba(144, 190, 109, 0.7), 0 0 12px rgba(144, 190, 109, 0.5);
-  animation: cursor-blink 1s steps(1) infinite;
-}
-
-/* ==================================================================
-   8. ANIMATIONS
-================================================================== */
-
-@keyframes flicker {
-  0%, 100% {
-    text-shadow: 0 0 3px rgba(144, 190, 109, 0.9), 0 0 8px rgba(144, 190, 109, 0.7), 0 0 12px rgba(144, 190, 109, 0.5);
-  }
-  50% {
-    text-shadow: 0 0 2px rgba(144, 190, 109, 0.7), 0 0 6px rgba(144, 190, 109, 0.5), 0 0 10px rgba(144, 190, 109, 0.3);
-  }
-}
-
-@keyframes glitch {
-  0% {
-    transform: translate(0);
-    opacity: 0.9;
-  }
-  25% {
-    transform: translate(-3px, 2px);
-    opacity: 0.85;
-  }
-  50% {
-    transform: translate(2px, -3px);
-    opacity: 0.95;
-  }
-  75% {
-    transform: translate(3px, 1px);
-    opacity: 0.8;
-  }
-  100% {
-    transform: translate(0);
-    opacity: 0.9;
-  }
-}
-
-@keyframes cursor-blink {
-  0% {
-    opacity: 0;
-    transform: scaleY(0.8);
-  }
-  45% {
-    opacity: 1;
-    transform: scaleY(1);
-  }
-  55% {
-    opacity: 1;
-    transform: scaleY(1);
-  }
-  100% {
-    opacity: 0;
-    transform: scaleY(0.8);
-  }
+.franklin-content blockquote {
+  font-style: italic;
+  border-left: 3px solid var(--border-color);
+  border-radius: 0;
 }
 
 /* ==================================================================
@@ -697,9 +413,9 @@ pre code {
   margin: 0 0 0.6rem;
   font-family: var(--base-font);
   font-weight: normal;
-  font-style: italic;
+  font-variant: small-caps;
   color: var(--color-tertiary);
-  font-size: 0.95rem;
+  font-size: 1.2rem;
   letter-spacing: 0.04em;
   text-shadow: none;
   text-transform: lowercase;
@@ -775,107 +491,39 @@ pre code {
    10. MEDIA QUERIES (Mobile & Responsive)
 ================================================================== */
 
-/* --- Tablets and smaller screens --- */
-@media (max-width: 760px) {
-  body {
-    width: 90%;
-    padding-left: 5%;
-    padding-right: 5%;
-  }
+/* La portada es visual (hero, canvas, newsletter), no prosa:
+   columna más ancha que la de lectura de los posts. */
+body.index .franklin-content { max-width: 800px; }
 
-  hr,
-  section > p,
-  section > footer,
-  section > table {
-    width: 100%;
-  }
-
-  section > ol,
-  section > ul {
-    width: 100%;
-    padding-left: 10%;
-    padding-right: 5%;
-  }
-
-  figure {
-    max-width: 100%;
-  }
-
-  figcaption,
-  figure.fullwidth figcaption {
-    margin-right: 0;
-    max-width: 90%;
-  }
-
-  pre,
-  pre.code,
-  .hljs {
-    width: 100%;
-    margin-left: 0;
-    margin-right: 0;
-    font-size: 0.85rem;
-  }
-
-  blockquote {
-    margin-left: 0;
-    margin-right: 0;
-    padding: 1em;
-    border-left: 3px solid var(--border-color);
-    background-color: #0d1f13;
-    border-radius: 5px;
-  }
-
-  blockquote p,
-  blockquote footer {
-    width: 100%;
-  }
-
-  label {
-    cursor: pointer;
-  }
-
-  div.table-wrapper,
-  table {
-    width: 100%;
-  }
-
-  img {
-    width: 100%;
-  }
-  
-  /* Menu adjustments for mobile */
-  #menu {
-    width: 85vw;
-    max-width: 320px;
-  }
-  
-  #hamburger-button {
-    width: 44px;
-    height: 44px;
-    font-size: 18px;
-  }
+@media (max-width: 1200px) {
+  :root { --sidebar-width: 220px; }
+  #layout { column-gap: 40px; padding-left: 30px; }
 }
 
-/* --- Small desktops and large tablets --- */
-@media (max-width: 940px) {
-  #main {
-    float: none;
-    width: 100%;
+@media (max-width: 860px) {
+  #layout {
+    display: block;
+    padding: 70px 6% 0;
   }
-}
-
-/* --- Medium desktops --- */
-@media (min-width: 940px) {
-  .franklin-content {
-    width: 600px;
+  #sidebar {
+    position: static;
+    max-height: none;
+    margin-bottom: 3rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
   }
-}
-
-/* --- Large desktops --- */
-@media (min-width: 1000px) {
-  .franklin-content {
-    width: 660px;
+  #sidebar .logo img { width: 160px; margin: 0 auto; }
+  #sidebar nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 1.5rem;
+    margin: 1rem 0;
   }
+  #sidebar nav li { margin: 0; }
+  .franklin-content,
+  body.index .franklin-content { margin: 0 auto; }
+  figure { max-width: 100%; }
 }
 
 /* ==================================================================
@@ -896,10 +544,6 @@ pre code {
 
 /* Respeta a quien prefiere menos animaciones */
 @media (prefers-reduced-motion: reduce) {
-  .typewriter-text span,
-  .cursor {
-    animation: none !important;
-  }
   *,
   *::before,
   *::after {
@@ -916,7 +560,7 @@ pre code {
   top: -100px;
   left: 0;
   padding: 0.5rem 1rem;
-  background: var(--color-primary);
+  background: var(--base-color);
   color: var(--background-color);
   font-weight: bold;
   text-decoration: none;
@@ -958,8 +602,7 @@ pre code {
 .hero-name {
   font-family: var(--base-font);
   font-size: clamp(2.4rem, 8vw, 4.5rem);
-  font-weight: bold;
-  letter-spacing: -0.02em;
+  font-weight: normal;
   line-height: 1;
   color: var(--base-color);
 }
@@ -1032,7 +675,7 @@ pre code {
   float: left;
   margin-right: 0.08em;
   margin-top: 0.05em;
-  color: var(--color-primary);
+  color: var(--base-color);
 }
 
 body.index .franklin-content > p:first-of-type::first-letter {

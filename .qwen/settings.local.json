@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls /home/marco/Proyectos/marcoherrera-s.github.io/__site | head -30)",
+      "Bash(grep -o '<section[^>]*>' /home/marco/Proyectos/marcoherrera-s.github.io/__site/index.html | head -5; grep -c '<section' /home/marco/Proyectos/marcoherrera-s.github.io/__site/Miscelanea/*.html 2>/dev/null | head; ls /home/marco/Proyectos/marcoherrera-s.github.io/__site/Miscelanea | head)",
+      "Bash(f=$\\(find /home/marco/Proyectos/marcoherrera-s.github.io/__site/Cuantica -name index.html | head -1\\); echo \"$f\"; grep -o '<section[^>]*>' \"$f\" | head -3; grep -o 'class=\"franklin-content\"' \"$f\" | head -2; grep -o '<div class=\"[^\"]*\"' \"$f\" | sort | uniq -c | sort -rn | head -10)",
+      "Bash(grep -o '<section[^>]*>' /home/marco/Proyectos/marcoherrera-s.github.io/__site/index.html | head -5; echo ---; grep -o '<body[^>]*>' /home/marco/Proyectos/marcoherrera-s.github.io/__site/index.html /home/marco/Proyectos/marcoherrera-s.github.io/__site/Cuantica/al/index.html)",
+      "Bash(grep -n \"franklin-content\\\\|max-width\\\\|width\" /home/marco/Proyectos/marcoherrera-s.github.io/_css/libros.css /home/marco/Proyectos/marcoherrera-s.github.io/_css/carrusel.css | head -20; echo ---; grep -rn \"box-sizing\" /home/marco/Proyectos/marcoherrera-s.github.io/_css/ | head)",
+      "Bash(which julia; julia --version 2>/dev/null; cat /home/marco/Proyectos/marcoherrera-s.github.io/CLAUDE.local.md /home/marco/Proyectos/marcoherrera-s.github.io/config.md)",
+      "Bash(grep -B1 -A3 'Franklin' /home/marco/Proyectos/marcoherrera-s.github.io/Manifest.toml | head -20; cat /home/marco/Proyectos/marcoherrera-s.github.io/Project.toml)",
+      "Bash(curl -s -o /dev/null -w '%{http_code}\\\\n' http://localhost:8000/; curl -s http://localhost:8000/css/style.css | grep -c 'body.index .franklin-content'; curl -s http://localhost:8000/ | grep -o '<body[^>]*>')",
+      "Bash(sleep 3; curl -s http://localhost:8000/css/style.css | grep -A3 'min-width: 1000px')",
+      "Bash(python:*)"
+    ]
+  }
+}

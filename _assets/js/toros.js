@@ -39,8 +39,8 @@
 
   function color() {
     return document.documentElement.classList.contains('dark-theme')
-      ? 'rgba(192,138,58,0.6)'
-      : 'rgba(47,79,127,0.5)';
+      ? 'rgba(232,228,216,0.5)'
+      : 'rgba(22,21,20,0.5)';
   }
 
   function resize() {

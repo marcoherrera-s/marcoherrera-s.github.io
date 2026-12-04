@@ -2,142 +2,23 @@
    DARK MODE CSS - Solo se aplica cuando html.dark-theme está presente
    ================================================================== */
 
-   .dark-theme {
-    /* Esquema nativo (scrollbars, controles de formulario) en oscuro
-       para que no destellen en claro durante la carga. */
-    color-scheme: dark;
-    /* Fondo: oscuridad sofisticada, no cybercafé de 2007 */
-    --background-color: #050814;        /* Azul tinta casi negro */
-    --highlight-background: #111827;    /* Paneles ligeramente elevados */
-    
-    /* Texto: marfil frío sobre azul profundo */
-    --base-color: #e6e1d5;              /* Marfil suave, un poco cálido */
-    --border-color: #2d3748;            /* Gris pizarra oscuro */
-  
-    /* Acentos: azules sobrios + dorado contenido */
-    --color-primary: #8aa4d1;           /* Azul pálido elegante */
-    --color-secondary: #c89b4f;         /* Dorado ámbar moderado */
-    --color-tertiary: #6b8b8e;          /* Verde-azul grisáceo */
-    --color-link: #9fb4e4;              /* Azul para links, legible sin gritar */
-    
-    /* Selección: baño de luz dorada muy suave */
-    --color-selection: rgba(200, 155, 79, 0.18);
-  
-    /* Text shadows: nada de neón, solo profundidad discreta */
-  
-    /* Strong: títulos con un leve halo, no cartel de rave */
-    --text-shadow-strong: 
-        0 1px 3px rgba(0, 0, 0, 0.8),
-        0 0 18px rgba(138, 164, 209, 0.35);
-  
-    /* Medium: buen contraste sin dramatismo */
-    --text-shadow-medium: 
-        0 1px 2px rgba(0, 0, 0, 0.7),
-        0 0 10px rgba(25, 39, 52, 0.5);
-  
-    /* Soft: para texto de lectura larga */
-    --text-shadow-soft: 
-        0 1px 2px rgba(0, 0, 0, 0.55);
-  
-    /* Subtle: micro-efecto para detalles finos */
-    --text-shadow-subtle: 
-        0 0 4px rgba(0, 0, 0, 0.3);
-  
-    /* Code block: consola de desarrollador que sí cobra caro */
-    --code-bg: #050814;                 /* Fondo muy oscuro coherente con el body */
-    --code-text: #e5e7eb;               /* Gris claro neutro, legible */
-    --code-border: #374151;             /* Gris pizarra */
-    --block-background: #0b1120;        /* Panels / cards en dark */
-    --output-background: #020617;       /* Fondo de salida aún más oscuro */
-  }
+.dark-theme {
+  color-scheme: dark;
+  --background-color: #151412;
+  --highlight-background: #22201c;
+  --base-color: #e8e4d8;
+  --border-color: #38352e;
 
-  /* Divisores: degradado azul y dorado, acorde con la paleta oscura */
-  .dark-theme hr {
-    background: linear-gradient(
-      90deg,
-      rgba(138, 164, 209, 0.2) 0%,
-      rgba(107, 139, 142, 0.5) 50%,
-      rgba(200, 155, 79, 0.2) 100%
-    );
-  }
+  --color-primary: #e8e4d8;
+  --color-secondary: #e291a8;
+  --color-tertiary: #9d988b;
+  --color-link: #e8e4d8;
+  --color-selection: #4a4130;
 
-/* Ajustes específicos para el modo oscuro */
-.dark-theme body {
-  /* text-shadow: 0 0 2px rgba(144, 190, 109, 0.8); */
-}
-
-/* Ajuste para blockquote en modo oscuro */
-.dark-theme .franklin-content blockquote {
-  background: var(--highlight-background);
-  border-left: 4px solid var(--color-secondary);
-  color: var(--base-color);
-}
-
-@media (max-width: 760px) {
-  .dark-theme blockquote {
-    background-color: #0d1f13; /* dark green background */
-  }
-  
-  .dark-theme label.margin-toggle:not(.sidenote-number) {
-    background-color: #185e52;
-    color: var(--color-tertiary);
-  }
-}
-
-/* Ajuste de tabla para modo oscuro */
-.dark-theme .franklin-content th,
-.dark-theme td {
-  border: 1px solid var(--border-color);
-}
-
-/* Ajustes específicos del menu para modo oscuro */
-.dark-theme #hamburger-button {
-  color: var(--color-tertiary);
-}
-
-.dark-theme #hamburger-button:hover {
-  background: transparent;
-  color: var(--base-color);
-  box-shadow: none;
-}
-
-.dark-theme #menu {
-  background: var(--background-color);
-  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.4);
-  border-right: 1px solid var(--border-color);
-}
-
-.dark-theme #menu ul li a {
-  color: var(--base-color);
-}
-
-.dark-theme #menu ul li a:hover {
-  background-color: rgba(138, 180, 248, 0.1);
-  color: var(--color-primary);
-}
-
-.dark-theme #menu-backdrop {
-  background-color: rgba(0, 0, 0, 0.6);
-}
-
-/* Code blocks adjustments for dark mode */
-/* Only adjust inline code, let Highlight.js handle syntax highlighting */
-.dark-theme code {
-  font-weight: 400;
-}
-
-/* Newsletter dark mode */
-.dark-theme .newsletter-form input[type="email"] {
-  border-color: var(--border-color);
-  color: var(--base-color);
-}
-
-.dark-theme .newsletter-form input[type="email"]:focus {
-  border-color: var(--color-primary);
-}
-
-.dark-theme .newsletter-form input[type="submit"]:hover {
-  background-color: var(--color-secondary);
-  border-color: var(--color-secondary);
-  box-shadow: 0 2px 8px rgba(200, 155, 79, 0.3);
+  --code-bg: #1c1b18;
+  --code-text: #e2ded3;
+  --code-border: #33302a;
+  --code-inline: #e291a8;
+  --block-background: #1c1b18;
+  --output-background: #1a1916;
 }
