@@ -1,3 +1,4 @@
+@def archivada = true
 @def title = "Modelo de circuitos"
 @def tags = ["computación-cuántica", "física"]
 

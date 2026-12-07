@@ -19,6 +19,10 @@
   --code-text: #e2ded3;
   --code-border: #33302a;
   --code-inline: #e291a8;
+  --code-comment: #e291a8;
+  --code-string: #b3c283;
+  --code-number: #dfae6d;
+  --code-title: #93b6da;
   --block-background: #1c1b18;
   --output-background: #1a1916;
 }

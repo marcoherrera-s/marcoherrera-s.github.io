@@ -43,6 +43,22 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../assets/jetbrains-mono/JetBrainsMono-Regular.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../assets/jetbrains-mono/JetBrainsMono-Italic.woff2") format("woff2");
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+
 /* ==================================================================
    2. CSS VARIABLES
 ================================================================== */
@@ -72,6 +88,10 @@
   --code-text: #24221f;
   --code-border: #e4e1d6;
   --code-inline: #8c2f4b;
+  --code-comment: #8c2f4b;
+  --code-string: #52652c;
+  --code-number: #85530f;
+  --code-title: #2d4f73;
   --block-background: #f8f7f2;
   --output-background: #fbfaf5;
 }
@@ -288,15 +308,21 @@ pre {
 pre code, pre code.hljs, .franklin-content pre code {
   display: block;
   overflow-x: auto;
-  font-size: 13px;
-  line-height: 1.65;
+  font-family: var(--mono-font);
+  font-size: 13.5px;
+  line-height: 1.7;
   color: var(--code-text);
-  background: var(--code-bg);
-  border: 1px solid var(--code-border);
-  border-left: 3px solid var(--border-color);
-  border-radius: 3px;
+  background: var(--highlight-background);
+  border: 0;
+  border-radius: 8px;
   padding: 1.2em 1.4em;
 }
+
+/* Resaltado de sintaxis: pocos colores, definidos por tema */
+.hljs-comment, .hljs-quote { color: var(--code-comment); font-style: italic; }
+.hljs-string, .hljs-regexp { color: var(--code-string); }
+.hljs-number, .hljs-literal { color: var(--code-number); }
+.hljs-title { color: var(--code-title); }
 
 /* ==================================================================
    7. SPECIFIC SECTIONS
@@ -357,6 +383,16 @@ pre code, pre code.hljs, .franklin-content pre code {
 .social-link { color: var(--base-color); }
 .social-link:hover { color: var(--color-secondary); }
 
+.aviso-archivo {
+  max-width: var(--column-width);
+  margin: 0 0 2rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--color-tertiary);
+  font-size: 1.2rem;
+  font-style: italic;
+}
+
 /* --- Franklin Overrides (Consolidated) --- */
 
 .franklin-content {
@@ -397,7 +433,7 @@ pre code, pre code.hljs, .franklin-content pre code {
 ================================================================== */
 
 .newsletter-form {
-  max-width: 420px;
+  max-width: 520px;
   margin: 3rem 0 2rem;
   padding: 0;
   border: none;
@@ -405,25 +441,28 @@ pre code, pre code.hljs, .franklin-content pre code {
   background: none;
   box-shadow: none;
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.8rem 1.2rem;
 }
 
 .newsletter-form h5 {
-  margin: 0 0 0.6rem;
+  flex-basis: 100%;
+  margin: 0;
   font-family: var(--base-font);
   font-weight: normal;
   font-variant: small-caps;
   color: var(--color-tertiary);
-  font-size: 1.2rem;
+  font-size: 1.7rem;
   letter-spacing: 0.04em;
   text-shadow: none;
   text-transform: lowercase;
 }
 
 .newsletter-form input[type="email"] {
-  width: 100%;
-  height: 36px;
+  flex: 1 1 200px;
+  min-width: 0;
+  height: 44px;
   border: none;
   border-bottom: 1px solid var(--border-color);
   border-radius: 0;
@@ -431,7 +470,7 @@ pre code, pre code.hljs, .franklin-content pre code {
   outline: none;
   color: var(--base-color);
   font-family: var(--base-font);
-  font-size: 1rem;
+  font-size: 1.5rem;
   padding: 0 0 4px;
   transition: border-color 0.2s;
   box-sizing: border-box;
@@ -458,17 +497,17 @@ pre code, pre code.hljs, .franklin-content pre code {
   pointer-events: none;
 }
 
-.newsletter-form input[type="submit"] {
-  margin-top: 0.4rem;
-  width: fit-content;
-  height: auto;
+.newsletter-form button[type="submit"] {
+  margin: 0;
+  flex: none;
+  height: 44px;
   border: none;
   border-radius: 0;
   background: none;
   color: var(--color-primary);
   font-family: var(--base-font);
   font-weight: normal;
-  font-size: 0.9rem;
+  font-size: 1.4rem;
   letter-spacing: 0.06em;
   text-transform: lowercase;
   cursor: pointer;
@@ -476,11 +515,11 @@ pre code, pre code.hljs, .franklin-content pre code {
   transition: color 0.2s;
 }
 
-.newsletter-form input[type="submit"]::after {
+.newsletter-form button[type="submit"]::after {
   content: " →";
 }
 
-.newsletter-form input[type="submit"]:hover {
+.newsletter-form button[type="submit"]:hover {
   color: var(--color-secondary);
   background: none;
   border: none;

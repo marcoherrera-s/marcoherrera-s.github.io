@@ -1,3 +1,4 @@
+@def archivada = true
 @def title = "Superdensa y Teleportación"
 @def tags = ["computación-cuántica", "física"]
 

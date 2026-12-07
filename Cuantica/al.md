@@ -1,3 +1,4 @@
+@def archivada = true
 @def title = "Álgebra lineal"
 @def tags = ["computación-cuántica", "física"]
 

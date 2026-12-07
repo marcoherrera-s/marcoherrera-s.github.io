@@ -1,3 +1,4 @@
+@def archivada = true
 @def title = "Cuántica II"
 @def tags = ["computación-cuántica", "física"]
 

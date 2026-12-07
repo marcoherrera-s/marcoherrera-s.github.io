@@ -2,20 +2,22 @@
 title = "Física"
 hascode = true
 date = Date(2019, 3, 22)
-rss = "Notas de cursos y temas de física: dinámica no lineal, cómputo cuántico, problema restringido de tres cuerpos, física estadística y mecánica hamiltoniana."
-description = "Índice de las entradas de física del blog: dinámica no lineal, cómputo cuántico, problema restringido de tres cuerpos, física estadística y mecánica hamiltoniana."
+rss = "Entradas de física: física estadística y mecánica hamiltoniana, además de notas archivadas."
+description = "Índice de las entradas de física del blog: física estadística y mecánica hamiltoniana, además de notas archivadas de cómputo cuántico, dinámica no lineal y tres cuerpos."
 tags = ["física", "índice"]
 +++
 
 
 # cosas que intento
 
-* [dinámica no lineal](/Dinamica/cover/)
-
-* [cómputo cuántico](/Cuantica/cover/)
-
-* [el problema de tres cuerpos](/Ejercicios/cover3c/)
-
 * [física estadística](/Fisest/cover/)
 
 * [mecánica hamiltoniana](/Hamilton/cover/)
+
+## notas archivadas
+
+* [cómputo cuántico](/Cuantica/cover/)
+
+* [dinámica no lineal](/Dinamica/cover/)
+
+* [el problema de tres cuerpos](/Ejercicios/cover3c/)

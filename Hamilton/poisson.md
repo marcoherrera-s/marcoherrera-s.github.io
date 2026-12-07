@@ -3,7 +3,7 @@
 
 # corchetes de poisson
 
-En mecánica Hamiltoniana, el estado instantáneo de un sistema con $n$ grados de libertad se describe con punto en el **espacio de fases** $2n$-dimensional, cuyas coordenadas son las $n$ coordenadas generalizadas $q = (q_1, ..., q_n)$ y los $n$ momentos conjugados $p = (p_1, ..., p_n)$. Además, la evolución temporal de este punto $(q(t), p(t))$ está dictada por las ecuaciones de Hamilton que ya vimos:
+En mecánica Hamiltoniana, el estado instantáneo de un sistema con $n$ grados de libertad se describe con un punto en el **espacio de fases** $2n$-dimensional, cuyas coordenadas son las $n$ coordenadas generalizadas $q = (q_1, ..., q_n)$ y los $n$ momentos conjugados $p = (p_1, ..., p_n)$. Además, la evolución temporal de este punto $(q(t), p(t))$ está dictada por las ecuaciones de Hamilton que ya vimos:
 
 $$
 \dot{q}_i = \frac{\partial \mathcal{H}}{\partial p_i}, \qquad \dot{p}_i = -\frac{\partial \mathcal{H}}{\partial q_i}
@@ -61,7 +61,7 @@ Los Corchetes de Poisson satisfacen unas propiedades muy interesantes:
     $$ \{af + bg, h\} = a\{f, h\} + b\{g, h\} $$
     $$ \{f, ah + bg\} = a\{f, h\} + b\{f, g\} $$
 
-3.  **Regla del Producto:
+3.  **Regla del Producto:**
     $$ \{fg, h\} = f\{g, h\} + \{f, h\}g $$
     $$ \{f, gh\} = \{f, g\}h + g\{f, h\} $$
 
@@ -98,6 +98,6 @@ Además, también se puede demostrar que si una transformación $(q, p) \to (Q, 
 $$ \{f, g\}_{q,p} = \{f, g\}_{Q,P} $$
 que nos dice que el valor del Corchete de Poisson de dos observables cualesquiera es invariante bajo transformaciones canónicas.
 
-Finalmente, hay otro resultado divertido, conocido como teorema de Poisson, que nos que que si $f(q, p)$ y $g(q, p)$ son dos constantes del movimiento que no dependen explícitamente del tiempo (es decir, $\{f, H\} = 0$ y $\{g, H\} = 0$), entonces su Corchete de Poisson, $h = \{f, g\}$, también es una constante del movimiento (es decir, $\{h, H\} = \{ \{f, g\}, H \} = 0$).
+Finalmente, hay otro resultado divertido, conocido como teorema de Poisson, que nos dice que si $f(q, p)$ y $g(q, p)$ son dos constantes del movimiento que no dependen explícitamente del tiempo (es decir, $\{f, H\} = 0$ y $\{g, H\} = 0$), entonces su Corchete de Poisson, $h = \{f, g\}$, también es una constante del movimiento (es decir, $\{h, H\} = \{ \{f, g\}, H \} = 0$).
 
-Este lo podemos usar para generar nuevas constantes de movimiento a partir de las conocidas. Si tenemos dos leyes de conservación, su corchete de Poisson nos da otra ley de conservación. 
+Este lo podemos usar para generar nuevas constantes de movimiento a partir de las conocidas. Si tenemos dos leyes de conservación, su corchete de Poisson nos puede dar otra, aunque a veces sale cero o algo que ya conocíamos. 

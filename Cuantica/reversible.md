@@ -1,3 +1,4 @@
+@def archivada = true
 @def title = "Cómputo reversible"
 @def tags = ["computación-cuántica", "física"]
 

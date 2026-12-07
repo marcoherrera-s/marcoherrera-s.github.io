@@ -20,6 +20,8 @@ Para construir $g(p)$, la transformada de Legendre nos dice que
 $$
 g(p) = px - f(x)
 $$
+donde $x$ se entiende como función de $p$; para poder despejarla necesitamos que $f''(x) \neq 0$.
+
 o visto de otra forma más explícita 
 $$
 g(p) = \frac{df(x)}{dx} x - f(x)
@@ -40,7 +42,7 @@ También, antes de ir a lo que de verdad nos interesa, es importante tener claro
 $$
 f(\lambda x_{1}, \lambda x_{2},\dots, \ \lambda x_{n}) = \lambda^{r}f(x_{1},x_{2},\dots,x_{n})
 $$
-Entonces, ahora podemos hablar de el **Teorema de Euler sobre funciones homogéneas**.
+Entonces, ahora podemos hablar del **Teorema de Euler sobre funciones homogéneas**.
 
 Este es simplemente que
 
@@ -114,9 +116,9 @@ Ahora, como ya podemos decir que la energía cinética $T$ es consistentemente u
 $$
 \sum_{k} v_k \frac{\partial T}{\partial v_k} = 2T
 $$
-Sin embargo, es importante mencionar que no _todas_ las energías cinéticas son homogéneas de grado 2. Esto está un poco fuera del tema actual, pero por ahora puedo decir que sí es cierto que sean de grado 2 siempre y cuando la energía cinética pueda expresase exclusivamente como una forma cuadrática pura en velocidades generalizadas libres.
+Sin embargo, es importante mencionar que no _todas_ las energías cinéticas son homogéneas de grado 2. Esto está un poco fuera del tema actual, pero por ahora puedo decir que sí es cierto que sean de grado 2 siempre y cuando la energía cinética pueda expresarse exclusivamente como una forma cuadrática pura en velocidades generalizadas libres.
 
-Dicho de otra manera, porque creo que sonó un poco en chino lo anterior, digo que esta propiedad se cumple únicamente cuando todas las velocidades que aparecen en la energía cinética son grados de libertas reales del sistema, variables dinámicas independientes. Si alguna de estas velocidades es impuesta externamente, entonces la energía cinética pierde esta homogeneidad, ya que aparecen términos que dependen directamente del tiempo y no escalan adecuadamente, pero como siempre, es de mucha ayuda ver esto con un ejemplo sencillo:
+Dicho de otra manera, porque creo que sonó un poco en chino lo anterior, digo que esta propiedad se cumple únicamente cuando todas las velocidades que aparecen en la energía cinética son grados de libertad reales del sistema, variables dinámicas independientes. Si alguna de estas velocidades es impuesta externamente, entonces la energía cinética pierde esta homogeneidad, ya que aparecen términos que dependen directamente del tiempo y no escalan adecuadamente, pero como siempre, es de mucha ayuda ver esto con un ejemplo sencillo:
 
 Supongamos alguna partícula tal que su energía cinética en coordenadas polares es
 $$
@@ -146,7 +148,7 @@ $$
 $$
 y sustituyendo eso, nos queda
 $$
-\frac{dL}{dt} = \frac{d}{dt} \left( \frac{\partial \mathcal{L}}{\partial \dot{q}} \right) \dot{q} + \frac{\partial \mathcal{L}}{\partial \dot{q}} \ddot{q} + \frac{\partial \mathcal{L}}{\partial t} .
+\frac{d\mathcal{L}}{dt} = \frac{d}{dt} \left( \frac{\partial \mathcal{L}}{\partial \dot{q}} \right) \dot{q} + \frac{\partial \mathcal{L}}{\partial \dot{q}} \ddot{q} + \frac{\partial \mathcal{L}}{\partial t} .
 $$
 Sin embargo, podemos observar que
 $$
@@ -154,7 +156,7 @@ $$
 $$
 entonces
 $$
-\frac{dL}{dt} = \frac{d}{dt} \left( \frac{\partial \mathcal{L}}{\partial \dot{q}} \dot{q} \right) + \frac{\partial \mathcal{L}}{\partial t}
+\frac{d\mathcal{L}}{dt} = \frac{d}{dt} \left( \frac{\partial \mathcal{L}}{\partial \dot{q}} \dot{q} \right) + \frac{\partial \mathcal{L}}{\partial t}
 $$
 y reordenando
 $$
@@ -172,7 +174,7 @@ $$
 $$
 vemos que tenemos lo mismo que cuando definimos el operador
 $$
-\hat{\Lambda} = \left[ x \frac{d}{dx} - 1 \right]
+\hat{A} = \left[ x \frac{d}{dx} - 1 \right]
 $$
 de la transformada de Legendre. Entonces, si teníamos que
 $$
@@ -187,7 +189,7 @@ $$
 Pues esa función es a lo que vamos a llamar el Hamiltoniano
 $$
 \begin{equation*}
-\mathcal{H}(q_{1},\dots,q_{n}, p_1, \dots, p_n) = \frac{\partial \mathcal{L}}{\partial \dot{q}} \dot{q} - \mathcal{L}
+\mathcal{H}(q_{1},\dots,q_{n}, p_1, \dots, p_n, t) = \frac{\partial \mathcal{L}}{\partial \dot{q}} \dot{q} - \mathcal{L}
 \end{equation*}
 $$
 donde vamos a definir
@@ -196,7 +198,7 @@ $$
 \frac{\partial \mathcal{L}}{\partial \dot{q}} = p
 \end{equation*}
 $$
-como el momento canónico conjugado.
+como el momento canónico conjugado. Para escribir $\mathcal{H}$ en términos de $p$ suponemos que podemos despejar $\dot{q}$ en función de $p$.
 
 Entonces regresando a donde nos habíamos quedado, tenemos que
 $$
@@ -204,16 +206,16 @@ $$
 -\frac{\partial \mathcal{L}}{\partial t} = \frac{d\mathcal{H}}{dt}
 \end{equation*}
 $$
-por lo que podemos ver que si $\mathcal{L}$ depende explícitamente del tiempo $\mathcal{H}$ no se conserva, y si $L$ no depende del tiempo, $\mathcal{H}$ se conserva. 
+por lo que podemos ver que si $\mathcal{L}$ depende explícitamente del tiempo $\mathcal{H}$ no se conserva, y si $\mathcal{L}$ no depende del tiempo, $\mathcal{H}$ se conserva. 
 Toda la discusión anterior se puede llevar fácilmente al caso de más variables pero por simplicidad solo se trabajó con una, pero no debería parecer extraño que
 $$
 \mathcal{H} = \sum_{i}p_{i}\dot{q}_{i}-\mathcal{L}.
 $$
 
 
-Finalmente, cierro esta parte con un pequeño comentario, es común que confundamos $\mathcal{H}$ con la energía. Son cosas distintas, que en ocasiones suelen coincidir, y de hecho, $\mathcal{H}$ de puede conservar y no ser la energía. 
+Finalmente, cierro esta parte con un pequeño comentario, es común que confundamos $\mathcal{H}$ con la energía. Son cosas distintas, que en ocasiones suelen coincidir, y de hecho, $\mathcal{H}$ se puede conservar y no ser la energía. 
 
-Ahora bien, ¿cuándo coincide el Hamiltoniano $\mathcal{H}$ con la energía $E$ del sistema? Esto ocurre bajo dos condiciones que se cumplen en muchos sistemas clásicos: que la energía sea una función homogénea de grado dos y que la energía potencial $V$ dependa únicamente de las coordenadas generalizadas $q_{i}$ y no de las velocidades generalizadas $\dot{q}_{i}$ ni explícitamente del tiempo, solo $V=V(q_{1}\dots q_{n})$.
+Ahora bien, ¿cuándo coincide el Hamiltoniano $\mathcal{H}$ con la energía $E$ del sistema? Esto ocurre bajo dos condiciones que se cumplen en muchos sistemas clásicos: que la energía cinética sea una función homogénea de grado dos en las velocidades y que la energía potencial $V$ no dependa de las velocidades generalizadas $\dot{q}_{i}$, es decir $V=V(q_{1},\dots, q_{n},t)$.
 
 Por lo que si regresamos a nuestra definición
 $$
@@ -237,7 +239,7 @@ $$
 $$
 regresando a nuestra definición de $\mathcal{H}$
 $$
-\mathcal{H} = \sum_{i}p_{i}\dot{q}_{i}-\mathcal{L} = 2T - L
+\mathcal{H} = \sum_{i}p_{i}\dot{q}_{i}-\mathcal{L} = 2T - \mathcal{L}
 $$
 $$
 \mathcal{H} = 2T - (T-V)
@@ -245,4 +247,4 @@ $$
 $$
 \mathcal{H} = T + V
 $$
-Y como sabemos, $E = T+V$. Por lo tanto, bajo estas condiciones, el Hamiltoniano $H$  no solo se conserva, sino que coincide con la energía total $E$ del sistema.
+Y como sabemos, $E = T+V$. Por lo tanto, bajo estas condiciones, el Hamiltoniano $\mathcal{H}$ coincide con la energía total $E$ del sistema. Y si además ni $T$ ni $V$ dependen explícitamente del tiempo, se conserva.

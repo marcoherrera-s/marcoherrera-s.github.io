@@ -1,3 +1,4 @@
+@def archivada = true
 @def title = "Church-Turing"
 @def tags = ["computación-cuántica", "física"]
 

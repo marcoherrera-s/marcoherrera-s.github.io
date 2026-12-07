@@ -1,4 +1,5 @@
 +++
+archivada = true
 title = "1. Dinámica no-lineal."
 hasmath = true
 +++

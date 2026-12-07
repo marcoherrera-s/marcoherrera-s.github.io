@@ -1,3 +1,4 @@
+@def archivada = true
 @def title = "2. Problema de tres cuerpos"
 @def tags = ["problema-tres-cuerpos", "física"]
 

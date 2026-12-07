@@ -7,7 +7,7 @@ Supongamos que tenemos el Hamiltoniano
 $$
 \mathcal{H} = \frac{1}{2} p^{2} + \frac{1}{2}q^{2}
 $$
-donde ya sabemos que $P = \frac{\partial \mathcal{L}}{\partial \dot{q}}$, y por lo tanto, las ecuaciones de Hamilton son:
+donde ya sabemos que $p = \frac{\partial \mathcal{L}}{\partial \dot{q}}$, y por lo tanto, las ecuaciones de Hamilton son:
 $$
 \dot{q}= \frac{\partial \mathcal{H}}{\partial p} = p
 $$
@@ -33,7 +33,7 @@ $$\mathcal{H} = \frac{1}{2}(2\mathcal{P}\sqrt{Q})^2 + \frac{1}{2}(\sqrt{Q})^2$$
 
 $$= \frac{1}{2} 4\mathcal{P}^2Q + \frac{1}{2}Q = 2\mathcal{P}^2Q + \frac{1}{2}Q$$
 
-$$= \mathcal{H}(q_{(Q,\mathcal{P})}, P_{(Q,\mathcal{P})}) = \mathcal{K}(Q,\mathcal{P})$$
+$$= \mathcal{H}(q_{(Q,\mathcal{P})}, p_{(Q,\mathcal{P})}) = \mathcal{K}(Q,\mathcal{P})$$
 La pregunta natural que nos haríamos es si nuestro nuevo Hamiltoniano $\mathcal{K}$ también tiene sus _ecuaciones de Kamilton_ tal que
 $$-\frac{\partial \mathcal{K}}{\partial Q} = \dot{\mathcal{P}}, \quad \frac{\partial \mathcal{K}}{\partial \mathcal{P}} = \dot{Q}$$
 Pues la respuesta es que en general NO. Pero en los casos divertidos en que sí lo hace, es porque ese cambio de variable fue justamente una _transformación canónica_.
@@ -60,16 +60,8 @@ $$
 \mathbb{\dot{Z}} = M \dot{z}
 $$
 
-Lo primero que queremos es que:
+Aquí vamos a considerar transformaciones que no dependen explícitamente del tiempo, así que lo primero que queremos es que:
 $$\mathcal{H}(z) = \mathcal{K}(\mathbb{Z})$$
-
-como las ecuaciones de Hamilton nos dicen cosas cuando derivamos respecto al tiempo, entonces hagamos:
-
-$$\frac{\partial \mathcal{H}}{\partial z} \dot{z} = \frac{\partial \mathcal{K}}{\partial \mathbb{Z}} \dot{\mathbb{Z}}$$
-
-Pero $\dot{\mathbb{Z}} = M \dot{z}$, entonces
-
-$$\frac{\partial \mathcal{H}}{\partial z} \dot{z} = \frac{\partial \mathcal{K}}{\partial \mathbb{Z}} M \dot{z}$$
 
 Y además queremos que las ecuaciones de Hamilton tengan la misma forma en las nuevas variables.
 Teníamos que:
@@ -78,46 +70,22 @@ $$\begin{pmatrix} \dot{q} \\ \dot{p} \end{pmatrix} = \begin{pmatrix} \frac{\part
 Haciendo un truquito para que parezca simétrico, entonces:
 $$\begin{pmatrix} \dot{q} \\ \dot{p} \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} \begin{pmatrix} \frac{\partial \mathcal{H}}{\partial q} \\ \frac{\partial \mathcal{H}}{\partial p} \end{pmatrix}$$
 
-Si le llamamos $J = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$
-
-$$\dot{z} = J \begin{pmatrix} \frac{\partial \mathcal{H}}{\partial q} \\ \frac{\partial \mathcal{H}}{\partial p} \end{pmatrix}$$
-
-Y de la misma forma:
-$$\dot{\mathbb{Z}} = J \begin{pmatrix} \frac{\partial \mathcal{K}}{\partial Q} \\ \frac{\partial \mathcal{K}}{\partial \mathcal{P}} \end{pmatrix}$$
-Podemos decir que:
+Si le llamamos $J = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$ y definimos
 $$\frac{\partial \mathcal{H}}{\partial z} = \begin{pmatrix} \frac{\partial \mathcal{H}}{\partial q} \\ \frac{\partial \mathcal{H}}{\partial p} \end{pmatrix} \quad \text{y} \quad \frac{\partial \mathcal{K}}{\partial \mathbb{Z}} = \begin{pmatrix} \frac{\partial \mathcal{K}}{\partial Q} \\ \frac{\partial \mathcal{K}}{\partial \mathcal{P}} \end{pmatrix}$$
 
-entonces ahora sí, tenemos que:
-
+entonces lo que tenemos y lo que queremos es:
 $$\dot{z} = J \frac{\partial \mathcal{H}}{\partial z} \quad , \quad \dot{\mathbb{Z}} = J \frac{\partial \mathcal{K}}{\partial \mathbb{Z}}$$
 
-Ahora, teníamos que:
-$$\frac{\partial \mathcal{H}}{\partial z} \dot{z} = \frac{\partial \mathcal{K}}{\partial \mathbb{Z}} M \dot{z}$$
+Pero $\dot{\mathbb{Z}} = M \dot{z}$, entonces
+$$\dot{\mathbb{Z}} = M J \frac{\partial \mathcal{H}}{\partial z}$$
 
-De una forma más correcta, tendríamos que:
-$$\left( \frac{\partial \mathcal{H}}{\partial z} \right)^T \dot{z} = \left( \frac{\partial \mathcal{K}}{\partial \mathbb{Z}} \right)^T M \dot{z}$$
+Como $\mathcal{H}(z) = \mathcal{K}(\mathbb{Z}(z))$, por la regla de la cadena
+$$\frac{\partial \mathcal{H}}{\partial z} = M^T \frac{\partial \mathcal{K}}{\partial \mathbb{Z}}$$
 
-Como 
-$$\dot{z} = J \frac{\partial \mathcal{H}}{\partial z} \quad \Rightarrow \quad J^{-1} \dot{z} = \frac{\partial \mathcal{H}}{\partial z}$$
+y sustituyendo:
+$$\dot{\mathbb{Z}} = M J M^T \frac{\partial \mathcal{K}}{\partial \mathbb{Z}}$$
 
-$$\dot{\mathbb{Z}} = J \frac{\partial \mathcal{K}}{\partial \mathbb{Z}} \quad \Rightarrow \quad J^{-1} \dot{\mathbb{Z}} = \frac{\partial \mathcal{K}}{\partial \mathbb{Z}}$$
-Por lo tanto:
-$$(J^{-1} \dot{z})^T \dot{z} = (J^{-1} \dot{\mathbb{Z}})^T M \dot{z}$$
-
-Recordando la regla fundamental de que: $(AB)^T = B^T A^T$
-y que $\dot{\mathbb{Z}} = M\dot{z}$, entonces:
-
-$$\dot{z}^T (J^{-1})^T \dot{z} = (J^{-1} M \dot{z})^T M \dot{z}$$
-$$\dot{z}^T (J^{-1})^T \dot{z} = \dot{z}^T M^T (J^{-1})^T M \dot{z}$$
-
-Notamos que:
-$$J J^T = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = I$$
-
-entonces: $J^{-1} = J^T$, por lo tanto:
-
-$$\dot{z}^T J \dot{z} = \dot{z}^T M^T J M \dot{z}$$
-
-y de aquí tendríamos que:
+Para recuperar las ecuaciones de Hamilton con cualquier $\mathcal{H}$ necesitamos que $M J M^T = J$, que es equivalente a
 $$J = M^T J M$$
 Y esta es la condición que debe cumplir la transformación para que sea canónica.
 
@@ -127,11 +95,11 @@ $$1 = \text{det} M^T \text{det} J \text{det} M$$
 y como $\text{det}(A) = \text{det}(A^T)$ entonces
 $$1 = (\text{det} M)^2$$
 
-Por lo que en teoría: $\pm 1 = \text{det} M$
+Por lo que en principio $\text{det} M = \pm 1$. Pero la condición $M^T J M = J$ es más fuerte y obliga a que $\text{det} M = +1$. Con un grado de libertad se ve de inmediato, porque para cualquier matriz de $2 \times 2$
+$$M^T J M = (\text{det} M) J$$
+Así que en este caso, $\text{det} M = 1$ es justamente la condición. Ojo: con más grados de libertad, $\text{det} M = 1$ ya no basta y hay que verificar $M^T J M = J$ completo.
 
-Solo que necesitamos $\text{det} M > 0$, porque si recordamos qué nos dice el determinante, nos habla de áreas y queremos que el espacio de fases se conserve y no se invierta.
-
-Por lo tanto, ya tenemos las herramientas para saber si una transformación es canónica. Tenemos en el ejemplo que habíamos visto que:
+Por lo tanto, ya tenemos las herramientas para saber si una transformación es canónica. Tenemos en el ejemplo que habíamos visto (tomando $q>0$) que:
 
 $$Q = q^2$$
 $$\mathcal{P} = \frac{1}{2} \frac{p}{q}$$

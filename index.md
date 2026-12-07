@@ -1,5 +1,5 @@
 @def title = " ҉彡marco彡 ҉"
-@def description = "Blog personal de Marco Herrera: física (mecánica hamiltoniana, cuántica, dinámica no lineal, tres cuerpos, física estadística), miscelánea y subrayados de libros."
+@def description = "Blog personal de Marco Herrera: física (mecánica hamiltoniana y física estadística), miscelánea y subrayados de libros."
 @def tags = ["blog", "física", "miscelánea"]
 
 ~~~
@@ -32,9 +32,10 @@ _**odio con mi ser**_: los comerciales y ads :(
   referrerpolicy="unsafe-url"
 >
   <h5>suscríbete</h5>
+  <label for="bd-email" class="visually-hidden">tu correo</label>
   <input type="email" name="email" id="bd-email" placeholder="tu correo" required />
   <!-- Honeypot anti-spam: oculto a usuarios reales -->
   <input type="text" name="name" tabindex="-1" autocomplete="off" aria-hidden="true" class="honeypot" />
-  <input type="submit" value="enviar" />
+  <button type="submit">enviar</button>
 </form>
 ~~~

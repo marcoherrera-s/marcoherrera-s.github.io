@@ -1,3 +1,4 @@
+@def archivada = true
 @def title = "3. Problema de tres cuerpos"
 @def tags = ["problema-tres-cuerpos", "física"]
 
@@ -87,6 +88,6 @@ du[5] = zero(μ)
 
 - `du[1]` y `du[2]` representan las ecuaciones de velocidad para `x` y `y`.
 - `du[3]` y `du[4]` corresponden a las aceleraciones, donde se incluyen términos de fuerza gravitacional y de la velocidad perpendicular.
-- `du[5] = zero(μ)` es un caso especial que se estudiará más tarde para el método de _Jet Trasnport_.
+- `du[5] = zero(μ)` mete a `μ` como una variable más del estado que no cambia en el tiempo: es la forma de tratar el parámetro de masa como una constante dentro del vector `u`.
 
 Pero antes, debemos obtener nuestras condiciones iniciales. 

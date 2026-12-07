@@ -1,3 +1,4 @@
+@def archivada = true
 @def title = "Deutsch–Jozsa"
 @def tags = ["computación-cuántica", "física"]
 
