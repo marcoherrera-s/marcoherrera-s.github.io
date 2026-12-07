@@ -23,25 +23,6 @@
 
 <item>
   <title>
-    <![CDATA[  este es un ejemplo 2  ]]>
-  </title>
-  <link> https://marcoherrera-s.github.io/Otro/thou/index.html </link>
-  <guid> https://marcoherrera-s.github.io/Otro/thou/index.html </guid>
-  <description>
-    <![CDATA[  este es un ejemplo  ]]>
-  </description>  
-    
-  <pubDate>Sun, 15 Feb 2026 00:00:00 +0000</pubDate>  
-  
-  
-  <atom:author>
-    <atom:name>Marco Herrera</atom:name>
-  </atom:author>
-        
-</item>
-
-<item>
-  <title>
     <![CDATA[  Miscelánea  ]]>
   </title>
   <link> https://marcoherrera-s.github.io/menu2/index.html </link>
@@ -66,7 +47,7 @@
   <link> https://marcoherrera-s.github.io/menu1/index.html </link>
   <guid> https://marcoherrera-s.github.io/menu1/index.html </guid>
   <description>
-    <![CDATA[  Notas de cursos y temas de física: dinámica no lineal, cómputo cuántico, problema restringido de tres cuerpos, física estadística y mecánica hamiltoniana.  ]]>
+    <![CDATA[  Entradas de física: física estadística y mecánica hamiltoniana, además de notas archivadas.  ]]>
   </description>  
     
   <pubDate>Fri, 22 Mar 2019 00:00:00 +0000</pubDate>  

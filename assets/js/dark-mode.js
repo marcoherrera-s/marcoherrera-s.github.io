@@ -1,24 +1,14 @@
 document.addEventListener('DOMContentLoaded', function () {
     const toggleSwitch = document.querySelector('.toggle-switch .checkbox');
     const htmlElement = document.documentElement;
-    const highlightLight = document.getElementById('highlight-style-light');
-    const highlightDark = document.getElementById('highlight-style-dark');
-
-    // Aplica los estilos de resaltado de código según el tema activo
-    function syncHighlight(isDark) {
-        if (highlightLight) highlightLight.disabled = isDark;
-        if (highlightDark) highlightDark.disabled = !isDark;
-    }
 
     function enableDarkMode() {
         htmlElement.classList.add('dark-theme');
-        syncHighlight(true);
         localStorage.setItem('theme', 'dark');
     }
 
     function disableDarkMode() {
         htmlElement.classList.remove('dark-theme');
-        syncHighlight(false);
         localStorage.setItem('theme', 'light');
     }
 
@@ -38,7 +28,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const isDark = currentIsDark();
     if (toggleSwitch) toggleSwitch.checked = isDark;
     htmlElement.classList.toggle('dark-theme', isDark);
-    syncHighlight(isDark);
 
     // Listener para el toggle switch
     if (toggleSwitch) {
@@ -58,7 +47,6 @@ document.addEventListener('DOMContentLoaded', function () {
         const onOsChange = function (e) {
             if (localStorage.getItem('theme')) return; // hay elección manual: respetarla
             htmlElement.classList.toggle('dark-theme', e.matches);
-            syncHighlight(e.matches);
             if (toggleSwitch) toggleSwitch.checked = e.matches;
         };
         if (mq.addEventListener) mq.addEventListener('change', onOsChange);
