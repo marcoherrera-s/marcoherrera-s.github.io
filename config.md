@@ -1,7 +1,7 @@
 +++
 author = "Marco Herrera"
 mintoclevel = 2
-ignore = ["node_modules/", "CLAUDE.md", "CLAUDE.local.md"]
+ignore = ["node_modules/", "CLAUDE.md", "CLAUDE.local.md", "README.md"]
 generate_rss = true
 website_title = "Marco Herrera"
 website_descr = "Blog de Marco"

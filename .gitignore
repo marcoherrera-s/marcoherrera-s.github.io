@@ -13,3 +13,6 @@ Thumbs.db
 .claude/settings.local.json
 .claude/**/*.tmp*
 .claude/worktrees/
+
+# Qwen (local)
+.qwen/
